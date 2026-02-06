@@ -1,0 +1,10 @@
+.env
+/src/generated
+/src/queue/QuotaQueue.js
+/src/worker/reneworker.js
+/node_modules
+/scaling.md
+/dist
+/build
+/.vscode
+/src/keymaker.js

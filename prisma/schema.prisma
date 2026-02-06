@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  //url      = env("DATABASE_URL")
+}
+
+model Member {
+  id          String         @id @default(uuid())
+  email       String         @unique
+  name        String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  // Relations
+  memberships GroupMember[]
+}
+
+model Group {
+  id          String         @id @default(uuid())
+  name        String
+  slug        String         @unique
+  description String?
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  // Relations
+  members     GroupMember[]
+}
+
+model GroupMember {
+  id          String     @id @default(uuid())
+  
+  // FKs
+  memberId    String
+  groupId     String
+
+  // subscription metadata
+  role        Role       @default(MEMBER)
+  joinedAt    DateTime   @default(now())
+
+  // Relations
+  member      Member     @relation(fields: [memberId], references: [id])
+  group       Group      @relation(fields: [groupId], references: [id])
+
+  @@unique([memberId, groupId]) // prevents duplicate memberships
+  @@index([groupId])
+  @@index([memberId])
+}
+
+enum Role {
+  MEMBER
+  ADMIN
+  OWNER
+}
+
+

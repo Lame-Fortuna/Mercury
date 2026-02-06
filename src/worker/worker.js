@@ -1,4 +1,3 @@
-//import pkg from "bullmq";
 import { Worker } from "bullmq";
 import redis from "../redis/redis.js";
 import { sendEmail } from "./sender.js";

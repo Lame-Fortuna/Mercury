@@ -1,6 +1,4 @@
 import express from 'express';
-//import multer from 'multer';
-//import path from 'path';
 
 import dotenv from 'dotenv';
 dotenv.config();
@@ -26,7 +24,7 @@ app.get('/groups', apiKeyAuth , async (req, res) => {
     const groups = await prisma.group.findMany()
     res.json(groups)
   } catch (err) {
-    console.error("DATABASE_ERROR:", err); // This will print the actual error to your terminal
+    console.error("DATABASE_ERROR:", err);
     res.status(500).json({ error: err.message });
   }
 })
@@ -52,7 +50,7 @@ app.get('/groups/:slug', apiKeyAuth , async (req, res) => {
     if (!group) return res.status(404).send('Group not found')
     res.json(group)
   } catch (err) {
-    console.error("DATABASE_ERROR:", err); // This will print the actual error to your terminal
+    console.error("DATABASE_ERROR:", err);
     res.status(500).json({ error: err.message });
   }
 })
@@ -71,7 +69,7 @@ app.post('/groups', apiKeyAuth , async (req, res) => {
     })
     res.send('Group created')
   } catch (err) {
-    console.error("DATABASE_ERROR:", err); // This will print the actual error to your terminal
+    console.error("DATABASE_ERROR:", err);
     res.status(500).json({ error: err.message });
   }
 })
@@ -86,7 +84,7 @@ app.delete('/groups/:slug', apiKeyAuth , async (req, res) => {
     })
     res.send('Group deleted')
   } catch (err) {
-    console.error("DATABASE_ERROR:", err); // This will print the actual error to your terminal
+    console.error("DATABASE_ERROR:", err);
     res.status(500).json({ error: err.message });
   }
 })
@@ -109,7 +107,6 @@ app.post('/groups/:slug/subscribe', async (req, res) => {
 
     await prisma.groupMember.create({
       data: {
-        // Fix: Use the connect object instead of just passing groupId
         group: {
           connect: { id: group.id }
         },

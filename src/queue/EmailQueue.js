@@ -30,7 +30,7 @@ export async function addCampaign(campaignData, options = {}) {
       where: {
         group: {
           slug: {
-            in: groups, // FIX: Use the dynamic 'groups' array here
+            in: groups,
           },
         },
       },
@@ -54,7 +54,6 @@ export async function addCampaign(campaignData, options = {}) {
       body,
     },
     opts: { 
-      // FIX: Use underscore instead of colon
       jobId: `${campaignId}_${email}`, 
       delay: delayMs 
     },
@@ -65,7 +64,7 @@ export async function addCampaign(campaignData, options = {}) {
     return { added: jobs.length };
   } catch (err) {
     console.error("CAMPAIGN_QUEUE_ERROR:", err);
-    throw err; // Re-throw so the API route catches it
+    throw err;
   }
 }
 

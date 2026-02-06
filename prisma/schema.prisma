@@ -15,42 +15,42 @@ datasource db {
 }
 
 model Member {
-  id          String         @id @default(uuid())
-  email       String         @unique
-  name        String?
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   // Relations
   memberships GroupMember[]
 }
 
 model Group {
-  id          String         @id @default(uuid())
+  id          String   @id @default(uuid())
   name        String
-  slug        String         @unique
+  slug        String   @unique
   description String?
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 
   // Relations
-  members     GroupMember[]
+  members GroupMember[]
 }
 
 model GroupMember {
-  id          String     @id @default(uuid())
-  
+  id String @id @default(uuid())
+
   // FKs
-  memberId    String
-  groupId     String
+  memberId String
+  groupId  String
 
   // subscription metadata
-  role        Role       @default(MEMBER)
-  joinedAt    DateTime   @default(now())
+  role     Role     @default(MEMBER)
+  joinedAt DateTime @default(now())
 
   // Relations
-  member      Member     @relation(fields: [memberId], references: [id])
-  group       Group      @relation(fields: [groupId], references: [id])
+  member Member @relation(fields: [memberId], references: [id], onDelete: Cascade)
+  group  Group  @relation(fields: [groupId], references: [id], onDelete: Cascade)
 
   @@unique([memberId, groupId]) // prevents duplicate memberships
   @@index([groupId])
@@ -62,5 +62,3 @@ enum Role {
   ADMIN
   OWNER
 }
-
-

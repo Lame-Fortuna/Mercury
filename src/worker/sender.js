@@ -9,7 +9,7 @@ export async function sendEmail({
   subject,
   body,
   text,
-  from = { email: "whispers@filmatlas.online", name: "Whisperer" },
+  from = { email: "newsletter@filmatlas.online", name: "Whisperer" },
 }) {
   if (!Token) throw new Error("Token not set");
 
